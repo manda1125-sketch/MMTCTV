@@ -6,7 +6,7 @@
 declare(strict_types=1);
 
 return [
-    'model' => 'gemini-2.5-flash',
+    'model' => 'gemini-3.5-flash-lite',
     'api_base' => 'https://generativelanguage.googleapis.com/v1beta/models',
     'timeout_seconds' => 25,
     'max_retries' => 2,
