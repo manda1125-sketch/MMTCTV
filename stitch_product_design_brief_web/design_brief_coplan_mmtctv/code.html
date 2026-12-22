@@ -1,0 +1,974 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Brief — CoPlan MMTCTV (Telegram Bot &amp; Web Dashboard)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F6F2',
+            surface: '#FFFFFF',
+            subtle: '#EFECE6',
+            ink: '#111318',
+            muted: '#525866',
+            border: '#E2DFD7',
+            signal: {
+              DEFAULT: '#C2410C',
+              hover: '#9A3412',
+              soft: '#FFF4ED',
+            },
+            teal: {
+              DEFAULT: '#0F766E',
+              soft: '#F0FDFA',
+            },
+            danger: {
+              DEFAULT: '#B91C1C',
+              soft: '#FEF2F2',
+            },
+            amber: {
+              DEFAULT: '#B45309',
+              soft: '#FFFBEB',
+            },
+            tg: {
+              bg: '#17212B',
+              bubble: '#182533',
+              btn: '#2B5278',
+              text: '#F5F5F5',
+              sub: '#7D8E9E'
+            }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(17, 19, 24, 0.05), 0 4px 12px rgba(17, 19, 24, 0.03)',
+            elevated: '0 8px 24px rgba(17, 19, 24, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F6F2;
+      color: #111318;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .nav-link.active {
+      background-color: #111318;
+      color: #FFFFFF;
+    }
+    .nav-link.active .nav-num {
+      color: #FB923C;
+    }
+    .section-anchor {
+      scroll-margin-top: 28px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #EFECE6; }
+    ::-webkit-scrollbar-thumb { background: #C8C3B8; border-radius: 3px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-signal-soft selection:text-signal">
+
+  <!-- Mobile Top Bar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-border px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-signal animate-pulse" aria-hidden="true"></span>
+      <span class="font-display font-bold text-sm tracking-tight">COPLAN MMTCTV</span>
+      <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-subtle text-muted">BRIEF v0.1</span>
+    </div>
+    <button id="mobileMenuBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-border bg-paper hover:bg-subtle transition" aria-expanded="false" aria-controls="sidebarNav">
+      Daftar Isi ▾
+    </button>
+  </header>
+
+  <div class="max-w-[1360px] mx-auto flex flex-col lg:flex-row min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Sidebar Navigation -->
+    <aside id="sidebarNav" class="hidden lg:flex lg:flex-col lg:w-[272px] lg:shrink-0 lg:sticky lg:top-0 lg:h-[1024px] border-r border-border bg-surface/80 backdrop-blur-sm p-5 justify-between overflow-y-auto z-30" data-stitch-vh="lg:h-[1024px]===lg:h-screen">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-ink text-white font-mono text-[10px] tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+            Pre-Code Brief
+          </span>
+          <span class="font-mono text-[11px] text-muted">PRD v0.1</span>
+        </div>
+        <h1 class="font-display font-bold text-lg tracking-tight text-ink mt-2">CoPlan MMTCTV</h1>
+        <p class="text-xs text-muted leading-relaxed mt-1">
+          Telegram Bot &amp; Web Dashboard F10 untuk 116 anggota UKM MMTC TV.
+        </p>
+
+        <nav aria-label="Navigasi Design Brief" class="mt-6 space-y-1">
+          <a href="#s1" class="nav-link active flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition">
+            <span class="nav-num font-mono text-[11px] text-muted">01</span>
+            <span>Design Principles</span>
+          </a>
+          <a href="#s2" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">02</span>
+            <span>Visual Direction</span>
+          </a>
+          <a href="#s3" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">03</span>
+            <span>Design Tokens</span>
+          </a>
+          <a href="#s4" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">04</span>
+            <span>Screen Inventory</span>
+          </a>
+          <a href="#s5" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">05</span>
+            <span>User Flow</span>
+          </a>
+          <a href="#s6" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">06</span>
+            <span>Layout per Screen</span>
+          </a>
+          <a href="#s7" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">07</span>
+            <span>Component Library</span>
+          </a>
+          <a href="#s8" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">08</span>
+            <span>State Matrix</span>
+          </a>
+          <a href="#s9" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">09</span>
+            <span>Responsive Behaviour</span>
+          </a>
+          <a href="#s10" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-subtle/70 transition">
+            <span class="nav-num font-mono text-[11px] text-muted">10</span>
+            <span>Accessibility</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-border space-y-2 text-[11px] text-muted">
+        <div class="flex justify-between">
+          <span>Surface Utama</span>
+          <span class="font-mono text-ink font-medium">Telegram Bot</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Surface Pendamping</span>
+          <span class="font-mono text-ink font-medium">Web Admin F10</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Session TTL</span>
+          <span class="font-mono text-signal font-medium">60 min (No History)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-5 py-8 md:px-10 lg:px-14 max-w-[1000px]">
+
+      <!-- Hero / Executive Decision Banner -->
+      <div class="bg-surface border border-border rounded-2xl p-6 md:p-8 shadow-card mb-10">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-md bg-signal-soft text-signal font-mono text-xs font-semibold">SENIOR PRODUCT DESIGN BRIEF</span>
+          <span class="px-2.5 py-1 rounded-md bg-subtle text-muted font-mono text-xs">UKM MMTC TV · 116 TARGET USERS</span>
+        </div>
+        <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight text-ink leading-tight">
+          Arsitektur Pengalaman &amp; Sistem Visual CoPlan MMTCTV
+        </h2>
+        <p class="text-sm md:text-[15px] text-muted leading-relaxed mt-3">
+          Dokumen ini menetapkan keputusan desain final sebelum kode ditulis, menyatukan dua permukaan produk: <strong class="text-ink">Telegram Bot</strong> (surface utama Raka &amp; Sinta untuk ideasi cepat dan tanya SOP) dan <strong class="text-ink">Web Dashboard F10</strong> (surface kontrol Admin/Kadiv PR &amp; Manager). Setiap keputusan di bawah menyelesaikan <span class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded">[OPEN-n]</span> dari PRD secara tegas.
+        </p>
+
+        <!-- Key Architectural Decisions Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+          <div class="bg-paper rounded-xl p-3.5 border border-border/70">
+            <div class="font-mono text-[11px] text-muted uppercase">OPEN-1, 3, 16 · Akses</div>
+            <div class="font-semibold text-xs text-ink mt-1">116 Kursi &amp; Role Gate Tegas</div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Crew hanya akses F5 (SOP). PR/Manager akses F2–F7. Web Dashboard hanya Admin &amp; Manager (read-only).</p>
+          </div>
+          <div class="bg-paper rounded-xl p-3.5 border border-border/70">
+            <div class="font-mono text-[11px] text-muted uppercase">OPEN-4, 8 · Memori Sesi</div>
+            <div class="font-semibold text-xs text-ink mt-1">60 Menit TTL + Export Instan</div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Planner hidup di sesi. Peringatan muncul di menit ke-50 dengan tombol 1-tap <span class="font-mono text-[11px]">Salin Ringkasan</span>.</p>
+          </div>
+          <div class="bg-paper rounded-xl p-3.5 border border-border/70">
+            <div class="font-mono text-[11px] text-muted uppercase">OPEN-7, 17, 18 · Trust &amp; Auth</div>
+            <div class="font-semibold text-xs text-ink mt-1">Sitasi Ketat &amp; Telegram Login</div>
+            <p class="text-xs text-muted mt-1 leading-relaxed">SOP tanpa jawaban = tolak + eskalasi Kadiv PR. Web login pakai Telegram Widget (tanpa password terpisah).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 01. DESIGN PRINCIPLES -->
+      <section id="s1" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">01</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">Design Principles — 3 Aturan Wajib</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-lg bg-signal text-white font-display font-bold flex items-center justify-center text-sm mb-3">1</div>
+              <h3 class="font-display font-bold text-base text-ink">Zero Blank Page, Zero Hoarding</h3>
+              <p class="text-xs text-muted leading-relaxed mt-2">
+                Staf PR membuka bot saat terburu-buru deadline; UI tidak boleh menyuguhkan kanvas kosong atau asumsi arsip permanen. Setiap interaksi langsung menawarkan aksi terstruktur, dan sifat sementara (60 menit) dikomunikasikan secara jujur sejak awal.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-border text-[11px]">
+              <span class="font-semibold text-teal">✓ Wajib:</span> <span class="text-muted">Tombol cepat + pengingat ekspor ringkasan sebelum sesi habis.</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-lg bg-teal text-white font-display font-bold flex items-center justify-center text-sm mb-3">2</div>
+              <h3 class="font-display font-bold text-base text-ink">Citation-Grounded Trust</h3>
+              <p class="text-xs text-muted leading-relaxed mt-2">
+                Untuk crew baru seperti Sinta, jawaban SOP yang salah lebih berbahaya daripada tidak ada jawaban. Bot dilarang mengarang; setiap jawaban SOP wajib membawa sitasi halaman/bab yang kontras secara visual, atau menolak dengan jalur eskalasi jelas.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-border text-[11px]">
+              <span class="font-semibold text-teal">✓ Wajib:</span> <span class="text-muted">Badge <code class="font-mono">[Bab · Hal]</code> + tombol &#34;Detail&#34; &amp; &#34;Laporkan&#34;.</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-lg bg-ink text-white font-display font-bold flex items-center justify-center text-sm mb-3">3</div>
+              <h3 class="font-display font-bold text-base text-ink">Privacy by Architecture</h3>
+              <p class="text-xs text-muted leading-relaxed mt-2">
+                Sesuai FR6.3 &amp; FR10.4, Web Dashboard hanya menampilkan metrik agregat dan tata kelola (whitelist &amp; PDF SOP). Tidak ada log chat, tidak ada intip ide staf PR. UI admin dirancang untuk tata kelola, bukan pengawasan konten.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-border text-[11px]">
+              <span class="font-semibold text-teal">✓ Wajib:</span> <span class="text-muted">Tabel <code class="font-mono">UsageEvent</code> hanya menghitung frekuensi &amp; status.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02. VISUAL DIRECTION -->
+      <section id="s2" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">02</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">Visual Direction</h2>
+        </div>
+
+        <div class="bg-surface border border-border rounded-2xl p-6 shadow-card space-y-6">
+          <div>
+            <div class="font-mono text-xs text-signal font-semibold uppercase tracking-wider">Mood &amp; Karakter</div>
+            <h3 class="font-display font-bold text-lg text-ink mt-1">&#34;Broadcast Control Room meets Editorial Studio&#34;</h3>
+            <p class="text-sm text-muted leading-relaxed mt-2">
+              MMTC TV adalah unit produksi media &amp; penyiaran kampus—bukan perusahaan fintech atau startup SaaS generik. Estetikanya memadukan <strong class="text-ink">presisi ruang kendali siaran</strong> (tipografi monospaced untuk ID/sitasi/timer, indikator status yang tegas) dengan <strong class="text-ink">kehangatan meja editorial kreatif</strong> (latar kertas hangat <code class="font-mono text-xs">#F7F6F2</code> yang nyaman dibaca lama saat mengaudit SOP 20 halaman).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-border">
+            <div>
+              <h4 class="font-display font-bold text-sm text-ink mb-2.5">Referensi Produk Nyata</h4>
+              <ul class="space-y-2.5 text-xs text-muted">
+                <li class="flex gap-2.5">
+                  <span class="font-mono text-teal font-semibold shrink-0">01</span>
+                  <span><strong class="text-ink">Frame.io / Studio Monitors:</strong> Hierarki status yang tajam (Indexed, Active, Expired) dan aksen sinyal oranye-merah seperti lampu <em>tally</em> kamera.</span>
+                </li>
+                <li class="flex gap-2.5">
+                  <span class="font-mono text-teal font-semibold shrink-0">02</span>
+                  <span><strong class="text-ink">Linear:</strong> Kecepatan navigasi, kepadatan tabel yang bersih tanpa dekorasi berlebih, dan pembedaan jelas antara label teks dan metadata teknis.</span>
+                </li>
+                <li class="flex gap-2.5">
+                  <span class="font-mono text-teal font-semibold shrink-0">03</span>
+                  <span><strong class="text-ink">Notion Editorial:</strong> Keterbacaan blok teks panjang (untuk pratinjau SOP &amp; kerangka script) di atas kanvas netral hangat.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-danger-soft/60 border border-danger/20 rounded-xl p-4">
+              <h4 class="font-display font-bold text-sm text-danger mb-2.5">Yang Secara Tegas Dihindari</h4>
+              <ul class="space-y-2 text-xs text-ink/80">
+                <li>✕ <strong>Gradien ungu/biru &#34;AI generic&#34;:</strong> Membuat produk terasa seperti wrapper ChatGPT murahan, bukan alat kerja resmi UKM TV.</li>
+                <li>✕ <strong>Dinding teks di Telegram:</strong> Balasan AI tanpa pemecahan paragraf, bolding, atau tombol inline.</li>
+                <li>✕ <strong>Dark mode paksa di Web Dashboard:</strong> Menyulitkan Kadiv PR saat membaca dokumen SOP dan tabel whitelist 116 baris di siang hari.</li>
+                <li>✕ <strong>Ilustrasi kartun besar:</strong> Memakan ruang layar HP Raka &amp; Sinta dan memperlambat pemindaian informasi.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. DESIGN TOKENS -->
+      <section id="s3" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">03</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">Design Tokens &amp; Justifikasi</h2>
+        </div>
+
+        <!-- Color Palette -->
+        <div class="bg-surface border border-border rounded-2xl p-6 shadow-card mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-base text-ink">Palet Warna (Klik hex untuk salin)</h3>
+              <p class="text-xs text-muted mt-0.5">Dipilih khusus untuk kontras tinggi, identitas media penyiaran, dan pemisahan tegas antara aksi utama vs. status bahaya.</p>
+            </div>
+            <span id="copyToast" class="hidden font-mono text-xs px-2.5 py-1 rounded bg-ink text-white">Tersalin!</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" onclick="copyHex(&#39;#C2410C&#39;)" class="text-left group border border-border rounded-xl overflow-hidden hover:border-signal transition">
+              <div class="h-16 bg-[#C2410C] flex items-end p-2.5">
+                <span class="font-mono text-[11px] text-white/95 bg-black/20 px-1.5 py-0.5 rounded">#C2410C</span>
+              </div>
+              <div class="p-3">
+                <div class="font-semibold text-xs text-ink">Signal Terracotta</div>
+                <div class="text-[11px] text-muted mt-0.5">Primary CTA &amp; Active</div>
+                <div class="font-mono text-[10px] text-teal mt-1">5.18:1 vs #FFF (AA)</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="copyHex(&#39;#0F766E&#39;)" class="text-left group border border-border rounded-xl overflow-hidden hover:border-teal transition">
+              <div class="h-16 bg-[#0F766E] flex items-end p-2.5">
+                <span class="font-mono text-[11px] text-white/95 bg-black/20 px-1.5 py-0.5 rounded">#0F766E</span>
+              </div>
+              <div class="p-3">
+                <div class="font-semibold text-xs text-ink">Broadcast Teal</div>
+                <div class="text-[11px] text-muted mt-0.5">SOP Citation &amp; Valid</div>
+                <div class="font-mono text-[10px] text-teal mt-1">5.47:1 vs #FFF (AA)</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="copyHex(&#39;#111318&#39;)" class="text-left group border border-border rounded-xl overflow-hidden hover:border-ink transition">
+              <div class="h-16 bg-[#111318] flex items-end p-2.5">
+                <span class="font-mono text-[11px] text-white/95 bg-white/15 px-1.5 py-0.5 rounded">#111318</span>
+              </div>
+              <div class="p-3">
+                <div class="font-semibold text-xs text-ink">Studio Ink</div>
+                <div class="text-[11px] text-muted mt-0.5">Primary Text &amp; Nav</div>
+                <div class="font-mono text-[10px] text-teal mt-1">17.8:1 vs #F7F6F2</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="copyHex(&#39;#F7F6F2&#39;)" class="text-left group border border-border rounded-xl overflow-hidden hover:border-ink transition">
+              <div class="h-16 bg-[#F7F6F2] border-b border-border flex items-end p-2.5">
+                <span class="font-mono text-[11px] text-ink bg-white/80 px-1.5 py-0.5 rounded border border-border">#F7F6F2</span>
+              </div>
+              <div class="p-3">
+                <div class="font-semibold text-xs text-ink">Warm Paper</div>
+                <div class="text-[11px] text-muted mt-0.5">Canvas Background</div>
+                <div class="font-mono text-[10px] text-muted mt-1">Anti-glare untuk tabel</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="copyHex(&#39;#525866&#39;)" class="text-left group border border-border rounded-xl overflow-hidden hover:border-ink transition">
+              <div class="h-12 bg-[#525866] flex items-end p-2">
+                <span class="font-mono text-[11px] text-white">#525866</span>
+              </div>
+              <div class="p-2.5">
+                <div class="font-semibold text-xs text-ink">Slate Muted</div>
+                <div class="text-[11px] text-muted">Secondary Text (7.0:1)</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="copyHex(&#39;#E2DFD7&#39;)" class="text-left group border border-border rounded-xl overflow-hidden hover:border-ink transition">
+              <div class="h-12 bg-[#E2DFD7] flex items-end p-2">
+                <span class="font-mono text-[11px] text-ink">#E2DFD7</span>
+              </div>
+              <div class="p-2.5">
+                <div class="font-semibold text-xs text-ink">Warm Hairline</div>
+                <div class="text-[11px] text-muted">Borders &amp; Dividers</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="copyHex(&#39;#B45309&#39;)" class="text-left group border border-border rounded-xl overflow-hidden hover:border-amber transition">
+              <div class="h-12 bg-[#B45309] flex items-end p-2">
+                <span class="font-mono text-[11px] text-white">#B45309</span>
+              </div>
+              <div class="p-2.5">
+                <div class="font-semibold text-xs text-ink">Warning Amber</div>
+                <div class="text-[11px] text-muted">TTL 10m &amp; Ambigu SOP</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="copyHex(&#39;#B91C1C&#39;)" class="text-left group border border-border rounded-xl overflow-hidden hover:border-danger transition">
+              <div class="h-12 bg-[#B91C1C] flex items-end p-2">
+                <span class="font-mono text-[11px] text-white">#B91C1C</span>
+              </div>
+              <div class="p-2.5">
+                <div class="font-semibold text-xs text-ink">Critical Red</div>
+                <div class="text-[11px] text-muted">PDF Scan Error / Revoke</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-xl bg-paper border border-border/80 text-xs text-muted leading-relaxed">
+            <strong class="text-ink">Alasan Pemilihan Warna:</strong> Alih-alih biru korporat standar, <strong class="text-ink">Signal Terracotta (#C2410C)</strong> merepresentasikan energi kreatif dan lampu <em>ON-AIR</em> studio MMTC TV namun tetap lulus WCAG AA untuk teks putih (5.18:1) dan terpisah rona dari <strong class="text-ink">Critical Red (#B91C1C)</strong>. <strong class="text-ink">Broadcast Teal (#0F766E)</strong> dikhususkan untuk sitasi resmi SOP agar crew langsung membedakan mana aturan baku vs. saran kreatif.
+          </div>
+        </div>
+
+        <!-- Typography & Scale -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-surface border border-border rounded-2xl p-6 shadow-card">
+            <h3 class="font-display font-bold text-base text-ink mb-3">Skala Tipografi (Live Specimen)</h3>
+            <div class="space-y-3.5 divide-y divide-border/70">
+              <div class="pt-1">
+                <div class="flex justify-between font-mono text-[10px] text-muted mb-1">
+                  <span>DISPLAY / SPACE GROTESK 700</span>
+                  <span>28px / 1.2</span>
+                </div>
+                <div class="font-display font-bold text-[26px] leading-tight text-ink">Statistik Penggunaan PR</div>
+              </div>
+              <div class="pt-3">
+                <div class="flex justify-between font-mono text-[10px] text-muted mb-1">
+                  <span>H2 / SPACE GROTESK 600</span>
+                  <span>20px / 1.3</span>
+                </div>
+                <div class="font-display font-semibold text-xl text-ink">Daftar Whitelist Anggota</div>
+              </div>
+              <div class="pt-3">
+                <div class="flex justify-between font-mono text-[10px] text-muted mb-1">
+                  <span>BODY / PLUS JAKARTA SANS 400–600</span>
+                  <span>14px / 1.6</span>
+                </div>
+                <div class="text-sm text-ink leading-relaxed">Format penamaan file video wajib mengikuti pola <span class="font-mono text-xs bg-subtle px-1 rounded">MMTC_DIV_JUDUL_V1.mp4</span> sebelum masuk folder review.</div>
+              </div>
+              <div class="pt-3">
+                <div class="flex justify-between font-mono text-[10px] text-muted mb-1">
+                  <span>MONO / JETBRAINS MONO 500</span>
+                  <span>12px / 1.4</span>
+                </div>
+                <div class="font-mono text-xs text-teal">ID: 849201923 · [SOP v2.4 · Hal. 12] · TTL 54:10</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted mt-4 pt-3 border-t border-border leading-relaxed">
+              <strong class="text-ink">Alasan Font:</strong> <em>Space Grotesk</em> memberi karakter studio penyiaran yang tegas; <em>Plus Jakarta Sans</em> memiliki keterbacaan tinggi untuk imbuhan panjang Bahasa Indonesia; <em>JetBrains Mono</em> mencegah salah baca angka Telegram ID &amp; nomor halaman SOP.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-border rounded-2xl p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-ink mb-3">Spacing, Radius &amp; Elevation</h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="font-mono text-[11px] text-muted mb-2">SPACING BASE 4PX (4 · 8 · 12 · 16 · 24 · 32 · 48)</div>
+                  <div class="flex items-end gap-2">
+                    <div class="text-center"><div class="w-1 h-4 bg-signal rounded-sm mx-auto"></div><span class="font-mono text-[10px] text-muted">4</span></div>
+                    <div class="text-center"><div class="w-2 h-4 bg-signal rounded-sm mx-auto"></div><span class="font-mono text-[10px] text-muted">8</span></div>
+                    <div class="text-center"><div class="w-3 h-4 bg-signal rounded-sm mx-auto"></div><span class="font-mono text-[10px] text-muted">12</span></div>
+                    <div class="text-center"><div class="w-4 h-4 bg-signal rounded-sm mx-auto"></div><span class="font-mono text-[10px] text-muted">16</span></div>
+                    <div class="text-center"><div class="w-6 h-4 bg-signal rounded-sm mx-auto"></div><span class="font-mono text-[10px] text-muted">24</span></div>
+                    <div class="text-center"><div class="w-8 h-4 bg-signal rounded-sm mx-auto"></div><span class="font-mono text-[10px] text-muted">32</span></div>
+                    <div class="text-center"><div class="w-12 h-4 bg-signal rounded-sm mx-auto"></div><span class="font-mono text-[10px] text-muted">48</span></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="font-mono text-[11px] text-muted mb-2">BORDER RADIUS</div>
+                  <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                    <div class="p-2.5 border border-border bg-paper rounded-[6px]"><span class="font-mono block text-ink font-semibold">6px</span>Badge / Input</div>
+                    <div class="p-2.5 border border-border bg-paper rounded-[12px]"><span class="font-mono block text-ink font-semibold">12px</span>Card / Modal</div>
+                    <div class="p-2.5 border border-border bg-paper rounded-full"><span class="font-mono block text-ink font-semibold">999px</span>Pill / Status</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="font-mono text-[11px] text-muted mb-2">SHADOW / ELEVATION</div>
+                  <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 bg-surface border border-border rounded-xl shadow-card">
+                      <div class="font-semibold text-ink">Card (Level 1)</div>
+                      <div class="font-mono text-[10px] text-muted mt-0.5">0 1px 2px + 1px border</div>
+                    </div>
+                    <div class="p-3 bg-surface border border-border rounded-xl shadow-elevated">
+                      <div class="font-semibold text-ink">Modal / Popover (Level 2)</div>
+                      <div class="font-mono text-[10px] text-muted mt-0.5">0 8px 24px rgba(17,19,24,.08)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted mt-4 pt-3 border-t border-border">
+              Border 1px <code class="font-mono">#E2DFD7</code> lebih diutamakan daripada drop-shadow tebal agar antarmuka terasa rapi dan ringan di layar laptop mahasiswa.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. SCREEN INVENTORY -->
+      <section id="s4" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">04</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">Screen Inventory</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Telegram Surface -->
+          <div class="bg-surface border border-border rounded-2xl p-5 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display font-bold text-base text-ink">Surface A: Telegram Bot (Utama)</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-subtle text-ink">6 Views</span>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>TG-01 · Whitelist Gate &amp; Onboarding</span><span class="font-mono text-muted">F1</span></div>
+                <p class="text-muted mt-1">Memverifikasi <code class="font-mono">telegram_user_id</code>. Menolak non-anggota secara sopan; menyambut anggota dengan menu sesuai role.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>TG-02 · Home / Command Hub</span><span class="font-mono text-muted">F1, F6</span></div>
+                <p class="text-muted mt-1">Menu utama via inline keyboard (<code class="font-mono">/ide</code>, <code class="font-mono">/sop</code>, <code class="font-mono">/plan</code>, <code class="font-mono">/reset</code>) + info versi SOP aktif &amp; sisa TTL sesi.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>TG-03 · Idea Generator &amp; Klarifikasi</span><span class="font-mono text-muted">F2</span></div>
+                <p class="text-muted mt-1">Menerima tema/teks referensi, memberi 3–5 ide (judul, hook, ringkasan, format) dengan tombol pilih per ide.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>TG-04 · Script Skeleton &amp; Modifikasi</span><span class="font-mono text-muted">F3, F4</span></div>
+                <p class="text-muted mt-1">Menampilkan kerangka per adegan (Hook 0-3s, Visual, Narasi, CTA) + 3 saran diferensiasi + revisi cepat.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>TG-05 · SOP Q&amp;A + Sitasi</span><span class="font-mono text-muted">F5</span></div>
+                <p class="text-muted mt-1">Jawaban ≤120 kata bersumber PDF resmi dengan tag <code class="font-mono">[Hal. X]</code>, tombol &#34;Detail Lengkap&#34;, 👍/👎, dan &#34;Laporkan&#34;.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>TG-06 · In-Session Content Planner</span><span class="font-mono text-muted">F7</span></div>
+                <p class="text-muted mt-1">Daftar ide/script tertandai di sesi aktif + tombol hapus/ubah tanggal + &#34;Kirim Ringkasan Siap Salin&#34;.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web Dashboard Surface -->
+          <div class="bg-surface border border-border rounded-2xl p-5 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display font-bold text-base text-ink">Surface B: Web Dashboard (F10)</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-signal-soft text-signal">5 Screens</span>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>WEB-01 · Telegram Login Gate</span><span class="font-mono text-muted">F10.2</span></div>
+                <p class="text-muted mt-1">Otentikasi 1-klik via Telegram Login Widget. Hanya mengizinkan role <code class="font-mono">admin</code> &amp; <code class="font-mono">manager</code>.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>WEB-02 · Overview &amp; Usage Analytics</span><span class="font-mono text-muted">F8.4, F10.3</span></div>
+                <p class="text-muted mt-1">KPI adopsi, distribusi fitur (F2–F5), rasio 👍/👎, dan pertanyaan SOP tak terjawab—tanpa isi pesan user.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>WEB-03 · Whitelist &amp; Role Manager</span><span class="font-mono text-muted">F8.2, F1</span></div>
+                <p class="text-muted mt-1">Tabel 116 anggota dengan filter role, tambah user ID satuan/batch, ubah role, dan toggle aktif/nonaktif instan.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>WEB-04 · SOP PDF &amp; Index Manager</span><span class="font-mono text-muted">F8.3, F5</span></div>
+                <p class="text-muted mt-1">Unggah PDF SOP baru, pantau status chunking/indexing, rollback otomatis jika gagal, dan log versi aktif.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-border/80">
+                <div class="flex justify-between font-semibold text-ink"><span>WEB-05 · Access Denied / Session Expired</span><span class="font-mono text-muted">Edge Case</span></div>
+                <p class="text-muted mt-1">Halaman fallback aman untuk user tanpa izin (crew/eksternal) atau sesi login dashboard habis.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. USER FLOW -->
+      <section id="s5" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">05</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">User Flow — 3 Journey Utama</h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Journey 1 -->
+          <div class="bg-surface border border-border rounded-2xl p-5 shadow-card">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2 py-0.5 rounded bg-signal text-white font-mono text-[11px] font-semibold">JOURNEY 1</span>
+              <h3 class="font-display font-bold text-sm text-ink">Raka (Staf PR) · Referensi TikTok → Kerangka Script → Planner</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>1.</strong> Kirim <code class="font-mono">/ide</code> + paste caption/deskripsi video</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-amber-soft border border-amber/30 text-amber"><strong>Cek:</strong> Jika hanya link? Bot tolak &amp; minta teks</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>2.</strong> Pilih 1 dari 4 ide via tombol inline</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>3.</strong> Terima Script + 3 Saran Modifikasi</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>4.</strong> Klik <code class="font-mono">📌 Masuk Rencana</code></div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-teal-soft border border-teal/30 text-teal"><strong>5.</strong> Klik <code class="font-mono">📋 Kirim Ringkasan</code> sebelum TTL 60m</div>
+            </div>
+          </div>
+
+          <!-- Journey 2 -->
+          <div class="bg-surface border border-border rounded-2xl p-5 shadow-card">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2 py-0.5 rounded bg-teal text-white font-mono text-[11px] font-semibold">JOURNEY 2</span>
+              <h3 class="font-display font-bold text-sm text-ink">Sinta (Crew Baru) · Tanya SOP Cepat di Lokasi Produksi</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>1.</strong> Ketik pertanyaan langsung / <code class="font-mono">/sop</code></div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>2.</strong> Bot cari di chunk PDF SOP aktif</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-teal-soft border border-teal/30 text-teal"><strong>Ketemu:</strong> Jawaban ≤120 kata + <code class="font-mono">[Bab · Hal]</code> + tombol Detail</div>
+              <span class="text-muted">/</span>
+              <div class="px-3 py-2 rounded-lg bg-danger-soft border border-danger/30 text-danger"><strong>Tidak ada:</strong> Tolak standar + tombol chat Kadiv PR</div>
+            </div>
+          </div>
+
+          <!-- Journey 3 -->
+          <div class="bg-surface border border-border rounded-2xl p-5 shadow-card">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2 py-0.5 rounded bg-ink text-white font-mono text-[11px] font-semibold">JOURNEY 3</span>
+              <h3 class="font-display font-bold text-sm text-ink">Kadiv PR (Admin) · Update SOP PDF &amp; Kelola Whitelist di Web</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>1.</strong> Login Web via Telegram Widget</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>2.</strong> Buka tab <code class="font-mono">Dokumen SOP</code> &amp; drop PDF baru</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-amber-soft border border-amber/30 text-amber"><strong>Validasi:</strong> Cek teks (tolak PDF scan) &amp; re-index</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-teal-soft border border-teal/30 text-teal"><strong>3.</strong> Versi baru aktif otomatis di Bot</div>
+              <span class="text-muted">→</span>
+              <div class="px-3 py-2 rounded-lg bg-paper border border-border"><strong>4.</strong> Kelola tambah/nonaktif user di tab <code class="font-mono">Whitelist</code></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. LAYOUT PER SCREEN -->
+      <section id="s6" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">06</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">Layout per Screen Kunci</h2>
+        </div>
+
+        <div class="overflow-x-auto bg-surface border border-border rounded-2xl shadow-card">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-border bg-paper text-muted font-mono text-[11px] uppercase">
+                <th class="p-4">Screen</th>
+                <th class="p-4">Struktur Section &amp; Hierarki</th>
+                <th class="p-4">Primary Action</th>
+                <th class="p-4">Komponen Dipakai</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border/70">
+              <tr>
+                <td class="p-4 font-semibold text-ink align-top">TG-04<br><span class="font-mono text-[11px] text-muted font-normal">Script &amp; Modifikasi</span></td>
+                <td class="p-4 text-muted align-top">1. Header Judul &amp; Estimasi Durasi<br>2. Hook (0–3s) dalam blok tebal<br>3. Tabel Adegan (Visual | Narasi)<br>4. Blok 3 Saran Diferensiasi<br>5. Footer TTL Warning</td>
+                <td class="p-4 align-top"><span class="px-2 py-1 rounded bg-signal-soft text-signal font-mono font-semibold">📌 Masuk Rencana</span></td>
+                <td class="p-4 text-muted align-top">Message Card, Inline Keyboard Matrix (2×2), Feedback Bar (👍/👎/Laporkan)</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold text-ink align-top">TG-05<br><span class="font-mono text-[11px] text-muted font-normal">SOP Q&amp;A</span></td>
+                <td class="p-4 text-muted align-top">1. Jawaban ringkas (≤120 kata, bullet)<br>2. Citation Pill <code class="font-mono">[Bab · Hal]</code><br>3. Banner Ambigu (jika ada 2 aturan)<br>4. Tombol Aksi</td>
+                <td class="p-4 align-top"><span class="px-2 py-1 rounded bg-teal-soft text-teal font-mono font-semibold">📄 Detail Lengkap</span></td>
+                <td class="p-4 text-muted align-top">SOP Citation Pill, Ambiguity Callout, Feedback Bar</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold text-ink align-top">WEB-02<br><span class="font-mono text-[11px] text-muted font-normal">Overview Analytics</span></td>
+                <td class="p-4 text-muted align-top">1. Topbar (Versi SOP Aktif + Filter Tanggal)<br>2. 4 KPI Cards (Aktivasi, Rating 👍, Latensi p90, Unanswered SOP)<br>3. Chart Penggunaan per Fitur (F2–F5)<br>4. Daftar Topik SOP Tak Terjawab</td>
+                <td class="p-4 align-top"><span class="px-2 py-1 rounded bg-ink text-white font-mono">Filter Periode</span></td>
+                <td class="p-4 text-muted align-top">Sidebar Nav, KPI Stat Card, Bar Chart, Privacy Notice Banner</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold text-ink align-top">WEB-03<br><span class="font-mono text-[11px] text-muted font-normal">Whitelist Manager</span></td>
+                <td class="p-4 text-muted align-top">1. Action Header (Search + Filter Role + CTA)<br>2. Data Table (Nama, Telegram ID, Role Badge, Status Toggle, Last Active)<br>3. Slide-over / Modal Tambah User</td>
+                <td class="p-4 align-top"><span class="px-2 py-1 rounded bg-signal text-white font-semibold">+ Tambah Anggota</span></td>
+                <td class="p-4 text-muted align-top">Data Table, Role Pill, Status Switch, Confirmation Modal</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold text-ink align-top">WEB-04<br><span class="font-mono text-[11px] text-muted font-normal">SOP PDF Manager</span></td>
+                <td class="p-4 text-muted align-top">1. Active SOP Card (Versi, Tanggal, Jumlah Chunk)<br>2. PDF Dropzone Upload<br>3. Indexing Progress &amp; Riwayat Versi</td>
+                <td class="p-4 align-top"><span class="px-2 py-1 rounded bg-signal text-white font-semibold">Unggah &amp; Indeks</span></td>
+                <td class="p-4 text-muted align-top">File Dropzone, Stepper Progress, Version History List</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 07. COMPONENT LIBRARY (Interactive Preview) -->
+      <section id="s7" class="section-anchor mb-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-sm font-semibold text-signal">07</span>
+            <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">Component Library &amp; Interactive States</h2>
+          </div>
+          <!-- Interactive State Switcher -->
+          <div class="inline-flex rounded-lg border border-border bg-surface p-1 text-xs" role="group" aria-label="Simulasi State Komponen">
+            <button type="button" onclick="setCompState(&#39;default&#39;)" class="state-btn px-2.5 py-1 rounded-md font-medium bg-ink text-white transition" data-state="default">Default</button>
+            <button type="button" onclick="setCompState(&#39;loading&#39;)" class="state-btn px-2.5 py-1 rounded-md font-medium text-muted hover:text-ink transition" data-state="loading">Loading</button>
+            <button type="button" onclick="setCompState(&#39;error&#39;)" class="state-btn px-2.5 py-1 rounded-md font-medium text-muted hover:text-ink transition" data-state="error">Error</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Telegram Component Preview -->
+          <div class="bg-tg-bg rounded-2xl p-5 text-tg-text border border-ink shadow-card">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] text-tg-sub uppercase">Telegram Message + Inline Keyboard</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-orange-300">TTL 52:18</span>
+            </div>
+
+            <div id="tgPreviewBody" class="bg-tg-bubble rounded-xl p-4 text-xs leading-relaxed border border-white/5">
+              <div class="font-semibold text-white mb-1.5">Format Penamaan File Video Editing</div>
+              <p class="text-tg-text/90">
+                Semua file ekspor final wajib menggunakan format <code class="bg-black/30 px-1 py-0.5 rounded font-mono text-[11px] text-orange-300">MMTC_[DIV]_[JUDUL]_[V1].mp4</code> dan diunggah ke folder Drive divisi maksimal H-1 tayang.
+              </p>
+              <div class="mt-2.5 inline-flex items-center gap-1.5 px-2 py-1 rounded bg-teal/20 border border-teal/40 text-teal-200 font-mono text-[11px]">
+                <span>📑 Sumber: SOP Editing v2.4 · Bab 3 · Hal. 12</span>
+              </div>
+            </div>
+
+            <!-- Inline Keyboard Matrix -->
+            <div class="mt-2 grid grid-cols-2 gap-1.5 text-xs font-medium">
+              <button type="button" class="bg-tg-btn hover:brightness-110 py-2 px-3 rounded-lg text-center transition">📄 Detail Lengkap</button>
+              <button type="button" class="bg-tg-btn hover:brightness-110 py-2 px-3 rounded-lg text-center transition">⚠️ Laporkan Salah</button>
+              <button type="button" class="bg-tg-btn hover:brightness-110 py-2 px-3 rounded-lg text-center transition">👍 Membantu</button>
+              <button type="button" class="bg-tg-btn hover:brightness-110 py-2 px-3 rounded-lg text-center transition">👎 Kurang Tepat</button>
+            </div>
+          </div>
+
+          <!-- Web Dashboard Component Preview -->
+          <div class="bg-surface border border-border rounded-2xl p-5 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-[11px] text-muted uppercase">Web: SOP Dropzone &amp; Role Badge</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-teal-soft text-teal font-semibold">Versi Aktif: v2.4</span>
+              </div>
+
+              <div id="webPreviewDropzone" class="border-2 border-dashed border-border rounded-xl p-5 text-center bg-paper transition">
+                <div class="font-display font-bold text-sm text-ink">Tarik &amp; lepas file PDF SOP ke sini</div>
+                <p class="text-xs text-muted mt-1">Hanya PDF berbasis teks (maks. 25 MB). Versi lama tetap aktif jika indexing gagal.</p>
+                <button type="button" class="mt-3 px-3.5 py-1.5 rounded-lg bg-signal hover:bg-signal-hover text-white text-xs font-semibold transition">Pilih File PDF</button>
+              </div>
+            </div>
+
+            <!-- Variants Summary -->
+            <div class="mt-4 pt-4 border-t border-border flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="font-mono text-muted mr-1">Role Variants:</span>
+              <span class="px-2 py-0.5 rounded-full bg-signal-soft text-signal font-semibold">Admin</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-soft text-amber font-semibold">Manager</span>
+              <span class="px-2 py-0.5 rounded-full bg-teal-soft text-teal font-semibold">Staf PR</span>
+              <span class="px-2 py-0.5 rounded-full bg-subtle text-muted font-semibold">Crew</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. STATE MATRIX -->
+      <section id="s8" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">08</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">State Matrix (Edge Cases PRD)</h2>
+        </div>
+
+        <div class="overflow-x-auto bg-surface border border-border rounded-2xl shadow-card">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-border bg-paper text-muted font-mono text-[11px] uppercase">
+                <th class="p-3.5">State</th>
+                <th class="p-3.5">Telegram Bot (F2–F7)</th>
+                <th class="p-3.5">Web Dashboard (F10)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border/70">
+              <tr>
+                <td class="p-3.5 font-mono font-semibold text-ink">Empty</td>
+                <td class="p-3.5 text-muted">Planner kosong menampilkan panduan 1-baris + tombol <code class="font-mono">/ide</code>. Sesi baru menampilkan menu cepat sesuai role.</td>
+                <td class="p-3.5 text-muted">Belum ada UsageEvent: tampilkan ilustrasi metrik nol + panduan aktivasi anggota di Telegram.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-mono font-semibold text-amber">Loading</td>
+                <td class="p-3.5 text-muted">Status chat <code class="font-mono">typing...</code> + pesan sementara <em>&#34;⏳ Menyusun kerangka script...&#34;</em> (target p90 ≤20s ide, ≤10s SOP).</td>
+                <td class="p-3.5 text-muted">Skeleton loader pada KPI card &amp; tabel; progress bar persentase saat chunking PDF SOP.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-mono font-semibold text-danger">Error</td>
+                <td class="p-3.5 text-muted"><strong>Link-only:</strong> tolak &amp; minta caption. <strong>AI timeout:</strong> pesan ramah + tombol <em>Coba Lagi</em> tanpa hapus sesi. <strong>TTL habis:</strong> info konteks terhapus + tombol mulai ulang.</td>
+                <td class="p-3.5 text-muted"><strong>PDF Scan (tanpa teks):</strong> tolak unggahan dengan pesan jelas &amp; pertahankan SOP lama. <strong>403 Non-Admin:</strong> halaman Access Denied.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-mono font-semibold text-teal">Success</td>
+                <td class="p-3.5 text-muted">Pesan terpecah otomatis jika &gt;4096 karakter, dilengkapi sitasi SOP &amp; konfirmasi <em>&#34;✓ Ditambahkan ke Rencana Sesi&#34;</em>.</td>
+                <td class="p-3.5 text-muted">Toast konfirmasi <em>&#34;SOP v2.5 aktif (48 chunks terindeks)&#34;</em> atau status toggle user langsung berubah hijau.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-mono font-semibold text-muted">Offline</td>
+                <td class="p-3.5 text-muted">Antrean pengiriman bawaan Telegram; jika server bot down, webhook retry memberi notifikasi keterlambatan.</td>
+                <td class="p-3.5 text-muted">Banner non-intrusif di atas: <em>&#34;Koneksi terputus — mencoba menyambung ulang&#34;</em>; Bot Telegram tetap berjalan mandiri.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 09. RESPONSIVE BEHAVIOUR -->
+      <section id="s9" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">09</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">Responsive Behaviour</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-surface border border-border rounded-xl p-5 shadow-card">
+            <div class="font-mono text-[11px] text-signal font-semibold">MOBILE (&lt; 640px)</div>
+            <h3 class="font-display font-bold text-sm text-ink mt-1">Telegram-First &amp; Quick Admin</h3>
+            <ul class="mt-2.5 space-y-1.5 text-muted leading-relaxed">
+              <li>• Inline keyboard Telegram maks. 2 kolom agar label tombol tidak terpotong elipsis.</li>
+              <li>• Web Dashboard: sidebar berubah jadi top drawer, KPI stack 1 kolom, tabel whitelist tampil sebagai <em>stacked cards</em> dengan toggle cepat.</li>
+            </ul>
+          </div>
+
+          <div class="bg-surface border border-border rounded-xl p-5 shadow-card">
+            <div class="font-mono text-[11px] text-teal font-semibold">TABLET (640px – 1024px)</div>
+            <h3 class="font-display font-bold text-sm text-ink mt-1">Split Review &amp; Moderasi</h3>
+            <ul class="mt-2.5 space-y-1.5 text-muted leading-relaxed">
+              <li>• Web Dashboard: KPI grid 2×2, sidebar dapat di-collapse menjadi icon rail (64px).</li>
+              <li>• Modal tambah user &amp; pratinjau metadata SOP muncul sebagai slide-over kanan (420px).</li>
+            </ul>
+          </div>
+
+          <div class="bg-surface border border-border rounded-xl p-5 shadow-card">
+            <div class="font-mono text-[11px] text-ink font-semibold">DESKTOP (&gt; 1024px)</div>
+            <h3 class="font-display font-bold text-sm text-ink mt-1">Command Console Penuh</h3>
+            <ul class="mt-2.5 space-y-1.5 text-muted leading-relaxed">
+              <li>• Web Dashboard: sidebar tetap 260px + kanvas utama maks. 1200px, KPI 4 kolom sejajar.</li>
+              <li>• Tabel whitelist menampilkan seluruh kolom (ID, Nama, Role, Status, Last Active) tanpa scroll horizontal.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ACCESSIBILITY -->
+      <section id="s10" class="section-anchor mb-12">
+        <div class="flex items-baseline gap-3 mb-5">
+          <span class="font-mono text-sm font-semibold text-signal">10</span>
+          <h2 class="font-display font-bold text-xl md:text-2xl tracking-tight text-ink">Accessibility (WCAG 2.1 AA)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+          <div class="bg-surface border border-border rounded-2xl p-5 shadow-card">
+            <h3 class="font-display font-bold text-sm text-ink mb-3">Rasio Kontras &amp; Focus Order</h3>
+            <ul class="space-y-2.5 text-muted leading-relaxed">
+              <li><strong class="text-ink">Kontras Teks Minimum:</strong> Teks utama <code class="font-mono">#111318</code> di atas <code class="font-mono">#F7F6F2</code> mencapai <strong>17.8:1 (AAA)</strong>; tombol utama <code class="font-mono">#FFFFFF</code> di atas <code class="font-mono">#C2410C</code> mencapai <strong>5.18:1 (AA)</strong>.</li>
+              <li><strong class="text-ink">Focus Ring Jelas:</strong> Setiap elemen interaktif wajib memiliki <code class="font-mono">focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal</code>.</li>
+              <li><strong class="text-ink">Focus Order Logis:</strong> Skip-link ke konten utama → Sidebar Nav → Filter/Search → Tabel/Dropzone → Modal (dengan focus trap &amp; <code class="font-mono">Esc</code> untuk tutup).</li>
+            </ul>
+          </div>
+
+          <div class="bg-surface border border-border rounded-2xl p-5 shadow-card">
+            <h3 class="font-display font-bold text-sm text-ink mb-3">Keyboard Nav &amp; Kebutuhan ARIA</h3>
+            <ul class="space-y-2.5 text-muted leading-relaxed">
+              <li><strong class="text-ink">Keyboard Navigation:</strong> Semua aksi whitelist (toggle aktif, ubah role) dan PDF upload dapat dioperasikan penuh via <code class="font-mono">Tab</code>, <code class="font-mono">Enter</code>, dan <code class="font-mono">Space</code>.</li>
+              <li><strong class="text-ink">Live Regions (<code class="font-mono">aria-live=&#34;polite&#34;</code>):</strong> Wajib dipasang pada status progress indexing PDF SOP, notifikasi toast, dan banner koneksi offline.</li>
+              <li><strong class="text-ink">Label Eksplisit:</strong> Tombol ikon (hapus user, salin ID, tutup modal) wajib memiliki <code class="font-mono">aria-label</code> deskriptif, dan status switch menggunakan <code class="font-mono">role=&#34;switch&#34; aria-checked</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const sidebarNav = document.getElementById('sidebarNav');
+    if (mobileMenuBtn && sidebarNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = sidebarNav.classList.contains('hidden');
+        sidebarNav.classList.toggle('hidden');
+        sidebarNav.classList.toggle('fixed');
+        sidebarNav.classList.toggle('inset-x-0');
+        sidebarNav.classList.toggle('top-[53px]');
+        sidebarNav.classList.toggle('max-h-[75vh]');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    // Active scroll-spy for sidebar links
+    const sections = document.querySelectorAll('.section-anchor');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            link.classList.remove('active');
+            link.classList.add('text-muted');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.add('active');
+              link.classList.remove('text-muted');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach((s) => observer.observe(s));
+
+    // Copy hex feedback
+    function copyHex(hex) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(hex).catch(() => {});
+      }
+      const toast = document.getElementById('copyToast');
+      toast.textContent = hex + ' disalin!';
+      toast.classList.remove('hidden');
+      clearTimeout(window._copyTimer);
+      window._copyTimer = setTimeout(() => toast.classList.add('hidden'), 1800);
+    }
+
+    // Interactive Component State Switcher
+    function setCompState(state) {
+      document.querySelectorAll('.state-btn').forEach((btn) => {
+        if (btn.dataset.state === state) {
+          btn.classList.add('bg-ink', 'text-white');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('bg-ink', 'text-white');
+          btn.classList.add('text-muted');
+        }
+      });
+
+      const tgBody = document.getElementById('tgPreviewBody');
+      const webDrop = document.getElementById('webPreviewDropzone');
+
+      if (state === 'default') {
+        tgBody.innerHTML = `
+          <div class="font-semibold text-white mb-1.5">Format Penamaan File Video Editing</div>
+          <p class="text-tg-text/90">Semua file ekspor final wajib menggunakan format <code class="bg-black/30 px-1 py-0.5 rounded font-mono text-[11px] text-orange-300">MMTC_[DIV]_[JUDUL]_[V1].mp4</code> dan diunggah ke folder Drive divisi maksimal H-1 tayang.</p>
+          <div class="mt-2.5 inline-flex items-center gap-1.5 px-2 py-1 rounded bg-teal/20 border border-teal/40 text-teal-200 font-mono text-[11px]"><span>📑 Sumber: SOP Editing v2.4 · Bab 3 · Hal. 12</span></div>`;
+        webDrop.className = 'border-2 border-dashed border-border rounded-xl p-5 text-center bg-paper transition';
+        webDrop.innerHTML = `
+          <div class="font-display font-bold text-sm text-ink">Tarik &amp; lepas file PDF SOP ke sini</div>
+          <p class="text-xs text-muted mt-1">Hanya PDF berbasis teks (maks. 25 MB). Versi lama tetap aktif jika indexing gagal.</p>
+          <button type="button" class="mt-3 px-3.5 py-1.5 rounded-lg bg-signal hover:bg-signal-hover text-white text-xs font-semibold transition">Pilih File PDF</button>`;
+      } else if (state === 'loading') {
+        tgBody.innerHTML = `
+          <div class="flex items-center gap-2 text-orange-300 font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+            <span>⏳ Mencari di dokumen SOP v2.4...</span>
+          </div>
+          <p class="text-tg-sub mt-2 text-[11px]">Target latensi p90 ≤ 10 detik untuk tanya jawab SOP.</p>`;
+        webDrop.className = 'border-2 border-solid border-amber/40 rounded-xl p-5 text-center bg-amber-soft/50 transition';
+        webDrop.innerHTML = `
+          <div class="font-display font-bold text-sm text-amber">Mengindeks SOP_PR_v2.5.pdf (68%)...</div>
+          <div class="w-full h-2 bg-white rounded-full mt-3 overflow-hidden border border-amber/20"><div class="h-full w-2/3 bg-amber rounded-full"></div></div>
+          <p class="text-[11px] text-muted mt-2">Versi v2.4 tetap melayani crew hingga proses selesai.</p>`;
+      } else if (state === 'error') {
+        tgBody.innerHTML = `
+          <div class="font-semibold text-red-300 mb-1">⚠️ Jawaban Tidak Ditemukan di SOP</div>
+          <p class="text-tg-text/90">Topik ini belum tercantum di SOP PR &amp; Editing v2.4. Bot tidak mengarang prosedur—silakan tanyakan langsung ke Kepala Divisi PR.</p>`;
+        webDrop.className = 'border-2 border-solid border-danger/40 rounded-xl p-5 text-center bg-danger-soft transition';
+        webDrop.innerHTML = `
+          <div class="font-display font-bold text-sm text-danger">Gagal: PDF Terdeteksi Sebagai Hasil Scan</div>
+          <p class="text-xs text-ink/80 mt-1">Dokumen tidak memiliki lapisan teks yang dapat dibaca. Ekspor ulang sebagai PDF teks dan unggah kembali.</p>
+          <button type="button" onclick="setCompState('default')" class="mt-3 px-3.5 py-1.5 rounded-lg bg-danger text-white text-xs font-semibold transition">Coba File Lain</button>`;
+      }
+    }
+  </script>
+
+
+</body></html>

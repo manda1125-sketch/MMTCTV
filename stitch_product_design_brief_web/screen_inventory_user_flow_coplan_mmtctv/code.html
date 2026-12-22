@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Inventory &amp; User Flow — CoPlan MMTCTV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C2410C',
+        'success': '#006A63',
+        'warning': '#B45309',
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2410C',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069DE',
+        'light-on-tertiary-container': '#ECF0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FAF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FAF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F0',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#E9E8E4',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1ED',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#C2410C',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#0069DE',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383937',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-surface-variant': '#59413A',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+        'dark-inverse-surface': '#E3E2DF',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#AC3400',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+      <div>
+        <div class="flex items-center gap-gutter-sm mb-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            COPLAN MMTCTV
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">ARSITEKTUR INFORMASI · MVP</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Screen Inventory &amp; User Flow</h1>
+        <p class="text-body-md text-light-on-surface-variant mt-gutter-xs max-w-2xl">
+          Peta seluruh 11 layar pada dua permukaan produk (Telegram Bot &amp; Web Dashboard F10) beserta alur langkah demi langkah dan percabangan edge-case.
+        </p>
+      </div>
+
+      <!-- Role Access Summary -->
+      <div class="flex flex-wrap gap-gutter-sm">
+        <div class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="font-label text-label-sm text-light-on-surface-variant">CREW (92)</div>
+          <div class="text-label-lg text-light-on-surface">F5 SOP Saja</div>
+        </div>
+        <div class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="font-label text-label-sm text-light-on-surface-variant">STAF PR (13)</div>
+          <div class="text-label-lg text-light-on-surface">F2–F7 Bot</div>
+        </div>
+        <div class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="font-label text-label-sm text-light-on-surface-variant">MANAGER &amp; ADMIN (11+)</div>
+          <div class="text-label-lg text-light-primary">Bot + Web F10</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PART 1: SCREEN INVENTORY -->
+    <section class="mt-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">1. Screen Inventory (11 Layar)</h2>
+          <p class="text-body-md text-light-on-surface-variant">Filter berdasarkan permukaan produk untuk melihat tujuan, peran, dan titik masuk tiap layar.</p>
+        </div>
+        <div class="inline-flex rounded bg-light-surface-container p-gutter-xs border border-light-outline-variant" role="tablist" aria-label="Filter permukaan layar">
+          <button type="button" onclick="filterScreens(&#39;all&#39;)" data-filter="all" class="filter-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm bg-light-on-surface text-light-surface-container-lowest transition-all duration-state-change">Semua (11)</button>
+          <button type="button" onclick="filterScreens(&#39;tg&#39;)" data-filter="tg" class="filter-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-all duration-state-change">Telegram Bot (6)</button>
+          <button type="button" onclick="filterScreens(&#39;web&#39;)" data-filter="web" class="filter-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-all duration-state-change">Web Dashboard (5)</button>
+        </div>
+      </div>
+
+      <div id="screenGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <!-- TG-01 -->
+        <article data-surface="tg" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface">TG-01 · F1</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Semua User</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">Whitelist Gate &amp; Onboarding</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Memverifikasi <code class="font-label text-label-sm">telegram_user_id</code>. Menolak non-anggota tanpa fungsi apa pun; menyambut anggota terdaftar sesuai role.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Masuk: /start</span>
+            <span class="text-light-secondary">→ TG-02</span>
+          </div>
+        </article>
+
+        <!-- TG-02 -->
+        <article data-surface="tg" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface">TG-02 · F1, F6</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Terdaftar</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">Home / Command Hub</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Menu utama inline keyboard (<code class="font-label text-label-sm">/ide</code>, <code class="font-label text-label-sm">/sop</code>, <code class="font-label text-label-sm">/plan</code>, <code class="font-label text-label-sm">/reset</code>) beserta versi SOP aktif &amp; info sesi 60 menit.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Masuk: /menu</span>
+            <span class="text-light-secondary">→ TG-03 / TG-05</span>
+          </div>
+        </article>
+
+        <!-- TG-03 -->
+        <article data-surface="tg" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">TG-03 · F2</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">PR &amp; Manager</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">Idea Generator &amp; Klarifikasi</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Menghasilkan 3–5 ide (judul, hook, konsep, format Reels/TikTok) dari teks tema/referensi. Maksimal 2 tanya klarifikasi jika input minim.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Masuk: /ide + teks</span>
+            <span class="text-light-secondary">→ TG-04</span>
+          </div>
+        </article>
+
+        <!-- TG-04 -->
+        <article data-surface="tg" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">TG-04 · F3, F4</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">PR &amp; Manager</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">Script Skeleton &amp; Modifikasi</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Kerangka per adegan (Hook 0–3s, Visual, Narasi, CTA, durasi) + 3 saran diferensiasi khas MMTC TV + revisi teks instan.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Masuk: Pilih Ide</span>
+            <span class="text-light-secondary">→ TG-06</span>
+          </div>
+        </article>
+
+        <!-- TG-05 -->
+        <article data-surface="tg" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">TG-05 · F5</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Semua Anggota</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">SOP Q&amp;A + Sitasi Resmi</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Jawaban ≤120 kata dari PDF SOP aktif dengan badge <code class="font-label text-label-sm">[Bab · Hal]</code>, tombol Detail Lengkap, 👍/👎, dan Laporkan Salah.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Masuk: /sop + tanya</span>
+            <span class="text-light-secondary">→ Eskalasi Kadiv</span>
+          </div>
+        </article>
+
+        <!-- TG-06 -->
+        <article data-surface="tg" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">TG-06 · F7</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">PR &amp; Manager</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">In-Session Content Planner</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Daftar ide/script yang ditandai selama sesi aktif, opsi hapus/ubah tanggal, dan tombol 1-tap <code class="font-label text-label-sm">Kirim Ringkasan</code> sebelum TTL habis.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Masuk: /plan</span>
+            <span class="text-light-secondary">→ Export Teks</span>
+          </div>
+        </article>
+
+        <!-- WEB-01 -->
+        <article data-surface="web" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary">WEB-01 · F10.2</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Admin &amp; Manager</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">Telegram Login Gate</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Gerbang masuk web menggunakan Telegram Login Widget yang memvalidasi <code class="font-label text-label-sm">telegram_user_id</code> dan role izin tanpa password terpisah.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Masuk: URL Web</span>
+            <span class="text-light-secondary">→ WEB-02 / WEB-05</span>
+          </div>
+        </article>
+
+        <!-- WEB-02 -->
+        <article data-surface="web" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary">WEB-02 · F8.4, F10</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Admin &amp; Manager</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">Overview &amp; Usage Analytics</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Metrik agregat dari <code class="font-label text-label-sm">UsageEvent</code>: aktivasi 116 anggota, rasio 👍/👎, latensi p90, dan pertanyaan SOP yang ditolak—tanpa isi pesan user.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Default Dashboard</span>
+            <span class="text-light-secondary">→ WEB-03 / WEB-04</span>
+          </div>
+        </article>
+
+        <!-- WEB-03 -->
+        <article data-surface="web" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary">WEB-03 · F8.2, F1</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Admin Saja</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">Whitelist &amp; Role Manager</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Tabel 116 anggota dengan pencarian, filter role, tambah ID Telegram (satuan/batch), ubah role, dan nonaktifkan akses seketika.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Nav: Anggota</span>
+            <span class="text-light-secondary">Sync → F1 Bot</span>
+          </div>
+        </article>
+
+        <!-- WEB-04 -->
+        <article data-surface="web" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary">WEB-04 · F8.3, F5</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Admin Saja</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">SOP PDF &amp; Index Manager</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Unggah PDF SOP baru, pantau progres chunking, tolak otomatis PDF hasil scan tanpa teks, dan pertahankan versi lama jika indexing gagal.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Nav: Dokumen SOP</span>
+            <span class="text-light-secondary">Sync → F5 Bot</span>
+          </div>
+        </article>
+
+        <!-- WEB-05 -->
+        <article data-surface="web" class="screen-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">WEB-05 · Edge</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Non-Izin / Expired</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">Access Denied &amp; Session Expired</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Menolak crew atau pihak luar dengan pesan standar dan mencatat kejadian tanpa isi; meminta login ulang saat sesi web habis tanpa mengganggu bot.
+            </p>
+          </div>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex justify-between font-label text-label-sm text-light-on-surface-variant">
+            <span>Fallback 403 / 401</span>
+            <span class="text-light-secondary">→ WEB-01</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PART 2: INTERACTIVE USER FLOWS -->
+    <section class="mt-section pt-gutter-xl border-t border-light-outline-variant">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">2. User Flow — 3 Journey Utama</h2>
+          <p class="text-body-md text-light-on-surface-variant">Pilih persona untuk menelusuri alur langkah demi langkah beserta percabangan edge-case.</p>
+        </div>
+        <div class="inline-flex rounded bg-light-surface-container p-gutter-xs border border-light-outline-variant" role="tablist" aria-label="Pilih User Journey">
+          <button type="button" onclick="showJourney(&#39;j1&#39;)" data-journey="j1" class="journey-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary transition-all duration-state-change">1. Raka (Staf PR)</button>
+          <button type="button" onclick="showJourney(&#39;j2&#39;)" data-journey="j2" class="journey-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-all duration-state-change">2. Sinta (Crew)</button>
+          <button type="button" onclick="showJourney(&#39;j3&#39;)" data-journey="j3" class="journey-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-all duration-state-change">3. Kadiv PR (Admin)</button>
+        </div>
+      </div>
+
+      <!-- Journey 1 -->
+      <div id="j1" class="journey-panel rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-lg pb-gutter-md border-b border-light-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-light-primary uppercase">Journey 1 · Telegram Bot (F2 → F3 → F4 → F7)</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface mt-gutter-xs">Raka (Staf PR): Referensi Viral → Script Orisinal → Rencana Sesi</h3>
+          </div>
+          <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant">Target p90 ≤ 20 detik</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-gutter-md">
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-primary mb-1">LANGKAH 1</div>
+            <div class="font-title text-title-md text-light-on-surface">Kirim Referensi</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Ketik <code class="font-label text-label-sm">/ide</code> + tempel caption, deskripsi, atau transkrip video.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-variant/60 border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-primary mb-1">CABANG VALIDASI</div>
+            <div class="font-title text-title-md text-light-on-surface">Cek Input</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Jika hanya link TikTok/Reels: bot tolak &amp; minta deskripsi. Jika terlalu singkat: ajukan maks. 2 tanya klarifikasi.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-primary mb-1">LANGKAH 2</div>
+            <div class="font-title text-title-md text-light-on-surface">Pilih 1 dari 3–5 Ide</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Tap tombol inline ide yang paling cocok dengan jadwal mingguan MMTC TV.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-primary mb-1">LANGKAH 3</div>
+            <div class="font-title text-title-md text-light-on-surface">Script + Modifikasi</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Terima kerangka adegan + 3 saran diferensiasi. Bisa minta revisi teks (mis. &#34;lebih santai&#34;).</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-primary mb-1">LANGKAH 4</div>
+            <div class="font-title text-title-md text-light-on-surface">Masuk Rencana</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Tap <code class="font-label text-label-sm">📌 Masuk Rencana</code> untuk menyimpan ke daftar sesi sementara.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-secondary-container/50 border border-light-secondary">
+            <div class="font-label text-label-sm text-light-secondary mb-1">AKHIR SESI (TTL 60m)</div>
+            <div class="font-title text-title-md text-light-on-surface">Salin Ringkasan</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Tap <code class="font-label text-label-sm">📋 Kirim Ringkasan</code> sebelum menit ke-60 agar hasil tidak hilang.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journey 2 -->
+      <div id="j2" class="journey-panel hidden rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-lg pb-gutter-md border-b border-light-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-light-secondary uppercase">Journey 2 · Telegram Bot (F1 → F5)</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface mt-gutter-xs">Sinta (Crew Baru): Tanya Prosedur SOP di Tengah Pekerjaan</h3>
+          </div>
+          <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">Target p90 ≤ 10 detik</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md">
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-secondary mb-1">LANGKAH 1</div>
+            <div class="font-title text-title-md text-light-on-surface">Ajukan Pertanyaan</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Ketik <code class="font-label text-label-sm">/sop</code> atau tanya langsung (mis. format penamaan file ekspor).</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-secondary mb-1">LANGKAH 2</div>
+            <div class="font-title text-title-md text-light-on-surface">Pencarian Chunk</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Sistem mengambil potongan resmi dari <code class="font-label text-label-sm">SOPChunk</code> aktif tanpa pengetahuan umum.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-secondary-container/50 border border-light-secondary">
+            <div class="font-label text-label-sm text-light-secondary mb-1">JIKA DITEMUKAN</div>
+            <div class="font-title text-title-md text-light-on-surface">Jawaban + Sitasi</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Balasan ≤120 kata dengan tag <code class="font-label text-label-sm">[Bab · Hal]</code> + tombol Detail Lengkap.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-error-container/50 border border-light-error">
+            <div class="font-label text-label-sm text-light-error mb-1">JIKA TIDAK ADA</div>
+            <div class="font-title text-title-md text-light-on-surface">Tolak + Eskalasi</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Bot menolak mengarang &amp; menyediakan tombol kontak Kepala Divisi PR.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-secondary mb-1">LANGKAH 3</div>
+            <div class="font-title text-title-md text-light-on-surface">Validasi Kualitas</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Sinta tap 👍/👎 atau &#34;Laporkan Salah&#34; untuk audit admin tanpa isi chat.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journey 3 -->
+      <div id="j3" class="journey-panel hidden rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-lg pb-gutter-md border-b border-light-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-light-primary uppercase">Journey 3 · Web Dashboard F10 (F8 + F10)</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface mt-gutter-xs">Kadiv PR (Admin): Pembaruan SOP PDF &amp; Manajemen Whitelist</h3>
+          </div>
+          <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant">Zero Chat History</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md">
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-primary mb-1">LANGKAH 1</div>
+            <div class="font-title text-title-md text-light-on-surface">Login Telegram</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Buka dashboard web dan otentikasi 1-klik via Telegram Login Widget.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-primary mb-1">LANGKAH 2</div>
+            <div class="font-title text-title-md text-light-on-surface">Audit Metrik Agregat</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Cek daftar pertanyaan SOP yang ditolak untuk melihat celah dokumen SOP.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-primary mb-1">LANGKAH 3</div>
+            <div class="font-title text-title-md text-light-on-surface">Unggah PDF SOP Baru</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Tarik PDF ke dropzone. Sistem memvalidasi lapisan teks &amp; mengindeks ulang.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-error-container/50 border border-light-error">
+            <div class="font-label text-label-sm text-light-error mb-1">FALLBACK AMAN</div>
+            <div class="font-title text-title-md text-light-on-surface">Rollback Otomatis</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Jika PDF hasil scan atau gagal indeks, SOP versi lama tetap aktif melayani crew.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-secondary-container/50 border border-light-secondary">
+            <div class="font-label text-label-sm text-light-secondary mb-1">LANGKAH 4</div>
+            <div class="font-title text-title-md text-light-on-surface">Update Whitelist</div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Tambah ID anggota baru atau nonaktifkan akses pengurus lama secara instan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function filterScreens(surface) {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        if (btn.dataset.filter === surface) {
+          btn.classList.add('bg-light-on-surface', 'text-light-surface-container-lowest');
+          btn.classList.remove('text-light-on-surface-variant');
+        } else {
+          btn.classList.remove('bg-light-on-surface', 'text-light-surface-container-lowest');
+          btn.classList.add('text-light-on-surface-variant');
+        }
+      });
+      document.querySelectorAll('.screen-card').forEach((card) => {
+        card.style.display = (surface === 'all' || card.dataset.surface === surface) ? 'flex' : 'none';
+      });
+    }
+
+    function showJourney(id) {
+      document.querySelectorAll('.journey-btn').forEach((btn) => {
+        if (btn.dataset.journey === id) {
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('text-light-on-surface-variant');
+        } else {
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          btn.classList.add('text-light-on-surface-variant');
+        }
+      });
+      document.querySelectorAll('.journey-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== id);
+      });
+    }
+  </script>
+
+
+</body></html>
