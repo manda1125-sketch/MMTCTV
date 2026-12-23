@@ -133,22 +133,41 @@ if (mb_strlen($text) > $maxChars) {
     json_response(['ok' => true, 'too_long' => true]);
 }
 
-// 6. Tentukan fitur & cek hak akses role
-$feature = $role === 'Crew' ? 'sop' : 'telegram_chat';
+// 6. Tentukan fitur otomatis berdasarkan isi pesan & cek hak akses role
+$isCreativeRequest = (bool)preg_match('/\b(ide|konten|script|skrip|konsep|modifikasi|caption|hook)\b/i', $lowerText);
+
+if ($isCreativeRequest && telegram_can_access_feature($role, 'idea')) {
+    $feature = 'idea';
+} elseif ($role === 'Crew') {
+    $feature = 'sop';
+} else {
+    $feature = 'telegram_chat';
+}
+
 if (!telegram_can_access_feature($role, $feature)) {
     telegram_send_message($chatId, 'Maaf, role Anda tidak memiliki akses ke fitur ini.');
     json_response(['ok' => true, 'forbidden' => true]);
 }
 
-$extraContext = telegram_get_active_sop_context();
+// Ambil konteks SOP hanya jika bukan permintaan ide kreatif
+$sopContext = ($feature === 'idea') ? '' : telegram_get_active_sop_context();
+
+// Tambahkan instruksi agar pertanyaan SOP umum langsung dirangkum
+$instruction = ($feature === 'idea')
+    ? "Instruksi: Berikan ide konten kreatif, relevan, dan siap pakai untuk UKM MMTC TV. Jangan menolak dengan alasan tidak ada di SOP."
+    : "Instruksi: Jika pengguna menanyakan SOP secara umum (misalnya 'SOP UKM MMTC TV'), langsung berikan ringkasan singkat isi dari setiap bab yang tersedia di Dokumen SOP Aktif.";
+
+$extraContext = $instruction;
 $history = $session['history'];
 if (!empty($history)) {
     $histLines = [];
     foreach ($history as $h) {
         $histLines[] = ($h['role'] === 'user' ? 'User: ' : 'Bot: ') . $h['text'];
     }
-    $extraContext = "Riwayat Percakapan Sebelumnya:\n" . implode("\n", $histLines)
-        . ($extraContext !== '' ? "\n\nDokumen SOP Aktif:\n" . $extraContext : '');
+    $extraContext .= "\n\nRiwayat Percakapan Sebelumnya:\n" . implode("\n", $histLines);
+}
+if ($sopContext !== '') {
+    $extraContext .= "\n\nDokumen SOP Aktif:\n" . $sopContext;
 }
 
 // 7. Panggil service Gemini AI terpusat
